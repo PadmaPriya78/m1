@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import React, {useState} from "react";
+function App(){
+  const [email,setEmail]=useState("");
+  const [name,setName]=useState("");
+  const [message,setMessage]=useState("");
+  const  handleSubmit=(e)=>{
+    e.preventDefault();
+    if(!name || !email){
+      setMessage("required field");
+    }
+    else if(!/\S+@\S+\.\S+/.test(email)){
+      setMessage("enter valid mail");
+    }
+    else{
+      setMessage("Form submitted");
+    }
+  };
+  return(
+    <>
+    <form onSubmit={handleSubmit}>
+      <input 
+      placeholder="name"
+      value={name}
+      onChange={(e)=>setName(e.target.value)}
+      /><br/>
+      <input
+       placeholder="email"
+       value={email}
+       onChange={(e)=>setEmail(e.target.value)}/>
+       <br/>
+       <button type="submit">submit</button>
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+    </form>
+    <p>{message}</p>
+    </> 
+     )
+  
 
+};
 export default App;
